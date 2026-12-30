@@ -84,7 +84,9 @@ class GATTBleakTransport(Transport):
         self.client = BleakClient(self.address)
         await self.client.connect()
 
-        logging.info(f"Connected to {self.address.name} ({self.address.address})")
+        _name = getattr(self.address, "name", None)
+        _addr = getattr(self.address, "address", None) or str(self.address)
+        logging.info(f"Connected to {_name or _addr} ({_addr})")
 
         service_uuids = [
             UUID(self.client.services.services[s].uuid)
